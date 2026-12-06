@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { Github, ExternalLink } from "lucide-react";
 import Elern from "@/assets/projects/prd1.png";
 import pms  from "@/assets/projects/pms.png";
@@ -108,7 +109,13 @@ const ProjectShowcase = () => {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B04C]/25 to-transparent" />
 
       <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center mb-14">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-center text-center mb-14"
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#141419] border border-[#F5B04C]/30 text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C] mb-4">
             <span>Selected Work</span>
           </div>
@@ -118,12 +125,16 @@ const ProjectShowcase = () => {
               Projects
             </span>
           </h2>
-        </div>
+        </motion.div>
 
         <div className="space-y-10">
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 26 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.5, delay: 0.05 }}
               className="flex flex-col lg:flex-row items-stretch group rounded-2xl p-[1px] bg-gradient-to-r from-[#F5B04C]/35 via-white/10 to-[#F5B04C]/20 hover:from-[#F5B04C]/65 hover:to-[#F5B04C]/40 transition-all duration-500 shadow-[0_16px_45px_rgba(0,0,0,0.45)]"
             >
               <div className="flex flex-col lg:flex-row w-full rounded-[15px] bg-[#111116] overflow-hidden">
@@ -194,7 +205,7 @@ const ProjectShowcase = () => {
                   </div>
                 </Card>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Award, Calendar, BookOpen, Trophy } from "lucide-react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 const educationData = [
   {
@@ -66,7 +66,7 @@ const cardVariants = {
     opacity: 1,
     transition: {
       duration: 0.5,
-      ease: "easeOut",
+      ease: "easeOut" as const,
     },
   },
 };

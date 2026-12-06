@@ -1,3 +1,4 @@
+import { motion } from "motion/react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Marquee } from "@/components/magicui/marquee";
@@ -63,34 +64,43 @@ const SkillCard = ({
   title,
   skills,
   color,
-}: Omit<SkillCardProps, "isDark">) => (
-  <Card className="group relative overflow-hidden bg-[#121217]/90 border-white/[0.07] hover:border-[#F5B04C]/40 hover:scale-[1.015] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(245,176,76,0.08)]">
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5B04C]/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-    <CardContent className="p-6 relative z-10">
-      <div className="flex items-center gap-4 mb-5">
-        <div
-          className={`p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] ${color} group-hover:scale-110 transition-transform duration-300`}
-        >
-          <Icon className="w-7 h-7" />
-        </div>
-        <h3 className="text-xl font-bold text-white">{title}</h3>
-      </div>
-      <div className="flex flex-wrap gap-2">
-        {skills.map((skill, index) => (
-          <Badge
-            key={index}
-            variant="outline"
-            className="group/badge relative bg-[#18181f] hover:bg-[#1f1f28] text-zinc-200 border-white/[0.08] hover:border-[#F5B04C]/40 flex items-center gap-2 py-1.5 px-3 transition-all duration-300"
+  index,
+}: Omit<SkillCardProps, "isDark"> & { index: number }) => (
+  <motion.div
+    initial={{ opacity: 0, y: 20 }}
+    whileInView={{ opacity: 1, y: 0 }}
+    viewport={{ once: true, amount: 0.15 }}
+    transition={{ duration: 0.45, delay: (index % 3) * 0.08 }}
+    className="h-full"
+  >
+    <Card className="group relative h-full overflow-hidden bg-[#121217]/90 border-white/[0.07] hover:border-[#F5B04C]/40 hover:scale-[1.015] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(245,176,76,0.08)]">
+      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5B04C]/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+      <CardContent className="p-6 relative z-10">
+        <div className="flex items-center gap-4 mb-5">
+          <div
+            className={`p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] ${color} group-hover:scale-110 transition-transform duration-300`}
           >
-            <span className="transform group-hover/badge:scale-110 transition-transform duration-300">
-              {skill.icon}
-            </span>
-            <span className="font-medium text-xs sm:text-sm">{skill.name}</span>
-          </Badge>
-        ))}
-      </div>
-    </CardContent>
-  </Card>
+            <Icon className="w-7 h-7" />
+          </div>
+          <h3 className="text-xl font-bold text-white">{title}</h3>
+        </div>
+        <div className="flex flex-wrap gap-2">
+          {skills.map((skill, idx) => (
+            <Badge
+              key={idx}
+              variant="outline"
+              className="group/badge relative bg-[#18181f] hover:bg-[#1f1f28] text-zinc-200 border-white/[0.08] hover:border-[#F5B04C]/40 flex items-center gap-2 py-1.5 px-3 transition-all duration-300"
+            >
+              <span className="transform group-hover/badge:scale-110 transition-transform duration-300">
+                {skill.icon}
+              </span>
+              <span className="font-medium text-xs sm:text-sm">{skill.name}</span>
+            </Badge>
+          ))}
+        </div>
+      </CardContent>
+    </Card>
+  </motion.div>
 );
 
 const SkillsSection = () => {
@@ -239,7 +249,13 @@ const SkillsSection = () => {
       <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B04C]/25 to-transparent" />
 
       <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col items-center text-center mb-10">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
+          transition={{ duration: 0.5 }}
+          className="flex flex-col items-center text-center mb-10"
+        >
           <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#141419] border border-[#F5B04C]/30 mb-4">
             <span className="text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C]">
               Technologies I work with
@@ -253,7 +269,7 @@ const SkillsSection = () => {
               Tech Stack
             </span>
           </h2>
-        </div>
+        </motion.div>
       </div>
 
       <div className="relative w-full overflow-hidden py-4 mb-10">
@@ -327,6 +343,7 @@ const SkillsSection = () => {
           {skillCategories.map((category, index) => (
             <SkillCard
               key={index}
+              index={index}
               icon={category.icon}
               title={category.title}
               skills={category.skills}

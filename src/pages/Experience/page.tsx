@@ -1,7 +1,7 @@
 import { Card } from "@/components/ui/card";
 import { Briefcase, Calendar, Code } from "lucide-react";
 import { ReactNode } from "react";
-import { motion } from "framer-motion";
+import { motion } from "motion/react";
 
 // Import images for experience cards
 import hackathonImage from "../../assets/projects/1.png";

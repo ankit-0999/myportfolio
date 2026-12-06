@@ -1,4 +1,5 @@
 import { useState, FormEvent, ChangeEvent } from "react";
+import { motion } from "motion/react";
 import { Send, MapPin, Mail } from "lucide-react";
 
 interface FormData {
@@ -123,7 +124,13 @@ export default function Contact() {
       <div className="relative z-10 w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-2 gap-8 items-stretch">
           {/* Contact Info */}
-          <div className="space-y-6 p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90 flex flex-col justify-between">
+          <motion.div
+            initial={{ opacity: 0, x: -24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="space-y-6 p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90 flex flex-col justify-between"
+          >
             <div>
               <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#18181f] border border-[#F5B04C]/30 text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C] mb-4">
                 <span>Contact</span>
@@ -166,10 +173,16 @@ export default function Contact() {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
 
           {/* Contact Form */}
-          <div className="p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90">
+          <motion.div
+            initial={{ opacity: 0, x: 24 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+            className="p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90"
+          >
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid grid-cols-1 gap-4">
                 <div>
@@ -258,7 +271,7 @@ export default function Contact() {
                 <p className="text-center text-sm">{status}</p>
               </div>
             )}
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

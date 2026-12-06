@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion, AnimatePresence } from "motion/react";
 import { Code2, Cpu, Cloud, Award, Sparkles, ArrowUpRight } from "lucide-react";
 import OlovaLogo from "../../assets/olova.png";
 
