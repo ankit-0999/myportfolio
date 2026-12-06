@@ -1,7 +1,20 @@
-import { motion } from "framer-motion";
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
 import { Code2, Cpu, Cloud, Award, Sparkles, ArrowUpRight } from "lucide-react";
-import HeroImg from "../../assets/hero.jpg";
 import OlovaLogo from "../../assets/olova.png";
+
+const aboutSlides = [
+  {
+    src: "/trithon.png",
+    alt: "Ankit Kumar at Trithon Hackathon",
+    badge: "1st Place • Trithon Hackathon",
+  },
+  {
+    src: "/trithon_team.png",
+    alt: "Ankit Kumar with team at Trithon Hackathon",
+    badge: "Team Trithon • Trident Academy",
+  },
+];
 
 const capabilities = [
   {
@@ -31,6 +44,19 @@ const quickHighlights = [
 ];
 
 export default function About() {
+  const [activeSlide, setActiveSlide] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveSlide((prev) => (prev + 1) % aboutSlides.length);
+    }, 3500);
+    return () => clearInterval(timer);
+  }, [isPaused]);
+
+  const currentSlide = aboutSlides[activeSlide];
+
   return (
     <section
       id="about"
@@ -77,31 +103,54 @@ export default function About() {
             transition={{ duration: 0.55 }}
             className="lg:col-span-5"
           >
-            <div className="relative rounded-2xl p-2 bg-gradient-to-b from-[#F5B04C]/25 via-zinc-800/40 to-transparent border border-white/[0.06] shadow-[0_20px_50px_rgba(0,0,0,0.6)]">
-              <div className="relative overflow-hidden rounded-xl bg-[#121217]">
-                <img
-                  src={HeroImg}
-                  alt="Ankit Kumar workspace preview"
-                  width={1207}
-                  height={929}
-                  className="w-full h-auto object-cover aspect-[4/3] transition-transform duration-700 hover:scale-[1.03]"
+            <div
+              className="relative overflow-hidden rounded-2xl border border-white/10 bg-[#121217] aspect-[5/4] shadow-[0_20px_50px_rgba(0,0,0,0.6)]"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <AnimatePresence initial={false}>
+                <motion.img
+                  key={currentSlide.src}
+                  src={currentSlide.src}
+                  alt={currentSlide.alt}
+                  initial={{ opacity: 0, scale: 1.03 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.7, ease: "easeInOut" }}
+                  className="absolute inset-0 w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-transparent to-transparent pointer-events-none" />
+              </AnimatePresence>
+              <div className="absolute inset-0 bg-gradient-to-t from-[#08080a]/90 via-transparent to-transparent pointer-events-none" />
 
-                {/* Bottom Overlay Info Bar */}
-                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#08080a]/85 backdrop-blur-md border border-[#F5B04C]/35 text-xs font-medium text-zinc-100">
-                    <Award className="w-3.5 h-3.5 text-[#F5B04C]" />
-                    <span>Hackathon 3rd Runner-Up</span>
-                  </div>
-                  <a
-                    href="#projects"
-                    className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F5B04C] text-[#08080a] text-xs font-semibold hover:bg-[#FFD37D] transition-colors"
-                  >
-                    <span>See Work</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" />
-                  </a>
+              {/* Slide Indicator Dots */}
+              <div className="absolute top-3.5 right-3.5 z-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-[#08080a]/70 backdrop-blur-md border border-white/10">
+                {aboutSlides.map((slide, idx) => (
+                  <button
+                    key={slide.src}
+                    type="button"
+                    aria-label={`Show ${slide.alt}`}
+                    onClick={() => setActiveSlide(idx)}
+                    className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${idx === activeSlide
+                      ? "w-5 bg-[#F5B04C]"
+                      : "w-1.5 bg-zinc-500 hover:bg-zinc-300"
+                      }`}
+                  />
+                ))}
+              </div>
+
+              {/* Bottom Overlay Info Bar */}
+              <div className="absolute inset-x-4 bottom-4 z-10 flex flex-wrap items-center justify-between gap-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#08080a]/85 backdrop-blur-md border border-[#F5B04C]/35 text-xs font-medium text-zinc-100">
+                  <Award className="w-3.5 h-3.5 text-[#F5B04C]" />
+                  <span>{currentSlide.badge}</span>
                 </div>
+                <a
+                  href="https://github.com/ankit-0999/leaf.ai.git"
+                  className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#F5B04C] text-[#08080a] text-xs font-semibold hover:bg-[#FFD37D] transition-colors"
+                >
+                  <span>See Work</span>
+                  <ArrowUpRight className="w-3.5 h-3.5" />
+                </a>
               </div>
             </div>
 
