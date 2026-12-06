@@ -1,6 +1,5 @@
 import { useState, FormEvent, ChangeEvent } from "react";
 import { Send, MapPin, Mail } from "lucide-react";
-import { useTheme } from "@/provider/page";
 
 interface FormData {
   name: string;
@@ -17,9 +16,6 @@ interface FormErrors {
 }
 
 export default function Contact() {
-  const { theme } = useTheme();
-  const isDarkMode = theme === "dark";
-
   const [formData, setFormData] = useState<FormData>({
     name: "",
     email: "",
@@ -31,7 +27,7 @@ export default function Contact() {
   const [status, setStatus] = useState<string | null>(null);
 
   const validateForm = (): boolean => {
-    let tempErrors: FormErrors = {};
+    const tempErrors: FormErrors = {};
     let isValid = true;
 
     if (!formData.name.trim()) {
@@ -69,16 +65,14 @@ export default function Contact() {
       return;
     }
 
-    // Create a new FormData object to send to Web3Forms API
     const form = new FormData();
-    form.append("access_key", "1df4f85d-ff96-47e7-8afd-aa279ef7b652"); // Replace with your Web3Forms access key
+    form.append("access_key", "1df4f85d-ff96-47e7-8afd-aa279ef7b652");
     form.append("name", formData.name);
     form.append("email", formData.email);
     form.append("subject", formData.subject || "New Contact Form Submission");
     form.append("message", formData.message);
 
     try {
-      // Send form data to Web3Forms API
       const response = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         body: form,
@@ -115,188 +109,158 @@ export default function Contact() {
   };
 
   return (
-    <main
-      className={`min-h-screen flex items-center justify-center py-12 ${
-        isDarkMode
-          ? "bg-gradient-to-b from-[#020617] via-[#0a0f1f] to-[#000D1A]/90 text-white"
-          : "bg-gradient-to-r from-[#f0f4f8] via-[#e2e8f0] to-[#cbd5e1] text-gray-900"
-      }`}
+    <section
+      id="contact"
+      className="relative py-20 lg:py-24 bg-[#08080a] text-white scroll-mt-16 overflow-hidden"
     >
-      <section className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="container mx-auto max-w-7xl">
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Contact Info */}
-            <div className="space-y-6 backdrop-blur-sm p-6 rounded-3xl border border-white/10 shadow-lg bg-gradient-to-br from-white/5 to-white/10 max-h-[600px] overflow-y-auto">
-              <div>
-                <h2 className="text-5xl font-bold mb-4 bg-gradient-to-r from-blue-400 to-purple-600 bg-clip-text text-transparent">
-                  Get in Touch
-                </h2>
-                <p
-                  className={`text-lg ${
-                    isDarkMode ? "text-gray-300" : "text-gray-700"
-                  }`}
-                >
-                  Have a question or want to work together? Drop us a message!
-                </p>
-              </div>
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B04C]/25 to-transparent" />
 
-              <div className="space-y-6">
-                <div className="flex items-center space-x-4 p-4 rounded-xl backdrop-blur-md bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300">
-                  <div className="bg-gradient-to-br from-purple-500/30 to-pink-500/30 p-3 rounded-lg">
-                    <Mail className="w-6 h-6 text-purple-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Email</h3>
-                    <p
-                      className={`${
-                        isDarkMode ? "text-gray-400" : "text-gray-600"
-                      }`}
-                    >
-                      ankit.va1511@gmail.com
-                    </p>
-                  </div>
-                </div>
+      {/* Subtle Ambient Glow */}
+      <div className="absolute inset-0 pointer-events-none">
+        <div className="absolute bottom-0 left-[12%] w-[460px] h-[340px] rounded-full bg-[radial-gradient(ellipse_at_center,_rgba(245,176,76,0.09)_0%,_transparent_72%)] blur-3xl" />
+      </div>
 
-                <div className="flex items-center space-x-4 p-4 rounded-xl backdrop-blur-md bg-white/5 border border-white/10 hover:bg-white/10 transition-all duration-300">
-                  <div className="bg-gradient-to-br from-pink-500/30 to-blue-500/30 p-3 rounded-lg">
-                    <MapPin className="w-6 h-6 text-pink-400" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold">Location</h3>
-                    <p
-                      className={`${
-                        isDarkMode ? "text-gray-400" : "text-gray-600"
-                      }`}
-                    >
-                      Patna, Bihar, India
-                    </p>
-                  </div>
-                </div>
+      <div className="relative z-10 w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid lg:grid-cols-2 gap-8 items-stretch">
+          {/* Contact Info */}
+          <div className="space-y-6 p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90 flex flex-col justify-between">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#18181f] border border-[#F5B04C]/30 text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C] mb-4">
+                <span>Contact</span>
               </div>
+              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight text-white">
+                Get in{" "}
+                <span className="italic bg-gradient-to-r from-[#FFD37D] via-[#F5B04C] to-[#DF8E22] bg-clip-text text-transparent pr-1">
+                  Touch
+                </span>
+              </h2>
+              <p className="text-base sm:text-lg text-zinc-400 leading-relaxed">
+                Have a question or want to work together? Drop a message and
+                let&apos;s build something great!
+              </p>
             </div>
 
-            {/* Contact Form */}
-            <div
-              className={`backdrop-blur-xl p-6 rounded-3xl shadow-2xl border ${
-                isDarkMode
-                  ? "border-white/10 bg-white/5"
-                  : "border-white/20 bg-white/30"
-              } transition-all duration-300 max-h-[600px] overflow-y-auto`}
-            >
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div className="grid grid-cols-1 gap-6">
-                  <div>
-                    <input
-                      type="text"
-                      name="name"
-                      placeholder="Your Name"
-                      className={`w-full px-4 py-3 rounded-xl border ${
-                        errors.name
-                          ? "border-red-500"
-                          : isDarkMode
-                          ? "border-gray-700/50 bg-white/5 text-white"
-                          : "border-gray-300/50 bg-white/30 text-gray-800"
-                      } focus:border-blue-500 focus:outline-none transition-colors backdrop-blur-sm`}
-                      value={formData.name}
-                      onChange={handleInputChange}
-                    />
-                    {errors.name && (
-                      <p className="text-red-500 text-sm mt-1">{errors.name}</p>
-                    )}
-                  </div>
-
-                  <div>
-                    <input
-                      type="email"
-                      name="email"
-                      placeholder="Your Email"
-                      className={`w-full px-4 py-3 rounded-xl border ${
-                        errors.email
-                          ? "border-red-500"
-                          : isDarkMode
-                          ? "border-gray-700/50 bg-white/5 text-white"
-                          : "border-gray-300/50 bg-white/30 text-gray-800"
-                      } focus:border-blue-500 focus:outline-none transition-colors backdrop-blur-sm`}
-                      value={formData.email}
-                      onChange={handleInputChange}
-                    />
-                    {errors.email && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.email}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <input
-                      type="text"
-                      name="subject"
-                      placeholder="Subject"
-                      className={`w-full px-4 py-3 rounded-xl border ${
-                        errors.subject
-                          ? "border-red-500"
-                          : isDarkMode
-                          ? "border-gray-700/50 bg-white/5 text-white"
-                          : "border-gray-300/50 bg-white/30 text-gray-800"
-                      } focus:border-blue-500 focus:outline-none transition-colors backdrop-blur-sm`}
-                      value={formData.subject}
-                      onChange={handleInputChange}
-                    />
-                    {errors.subject && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.subject}
-                      </p>
-                    )}
-                  </div>
-
-                  <div>
-                    <textarea
-                      name="message"
-                      placeholder="Your Message"
-                      rows={4}
-                      className={`w-full px-4 py-3 rounded-xl border resize-none ${
-                        errors.message
-                          ? "border-red-500"
-                          : isDarkMode
-                          ? "border-gray-700/50 bg-white/5 text-white"
-                          : "border-gray-300/50 bg-white/30 text-gray-800"
-                      } focus:border-blue-500 focus:outline-none transition-colors backdrop-blur-sm`}
-                      value={formData.message}
-                      onChange={handleInputChange}
-                    ></textarea>
-                    {errors.message && (
-                      <p className="text-red-500 text-sm mt-1">
-                        {errors.message}
-                      </p>
-                    )}
-                  </div>
+            <div className="space-y-4">
+              <div className="flex items-center space-x-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-[#F5B04C]/35 transition-all duration-300">
+                <div className="bg-[#F5B04C]/10 border border-[#F5B04C]/25 p-3 rounded-lg">
+                  <Mail className="w-5 h-5 text-[#F5B04C]" />
                 </div>
-
-                <button
-                  type="submit"
-                  className="w-full bg-gradient-to-r from-blue-500 to-purple-600 text-white py-3 px-6 rounded-xl font-semibold flex items-center justify-center space-x-2 hover:shadow-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 backdrop-blur-sm"
-                >
-                  <span>Send Message</span>
-                  <Send className="w-4 h-4" />
-                </button>
-              </form>
-
-              {/* Status Message */}
-              {status && (
-                <div
-                  className={`mt-4 p-3 rounded-lg backdrop-blur-sm ${
-                    status.includes("success")
-                      ? "bg-green-500/10 text-green-400 border border-green-500/20"
-                      : "bg-red-500/10 text-red-400 border border-red-500/20"
-                  }`}
-                >
-                  <p className="text-center">{status}</p>
+                <div>
+                  <h3 className="font-semibold text-sm text-white">Email</h3>
+                  <a
+                    href="mailto:ankit.va1511@gmail.com"
+                    className="text-sm text-zinc-400 hover:text-[#FFD37D] transition-colors"
+                  >
+                    ankit.va1511@gmail.com
+                  </a>
                 </div>
-              )}
+              </div>
+
+              <div className="flex items-center space-x-4 p-4 rounded-xl bg-white/[0.03] border border-white/[0.07] hover:border-[#F5B04C]/35 transition-all duration-300">
+                <div className="bg-[#F5B04C]/10 border border-[#F5B04C]/25 p-3 rounded-lg">
+                  <MapPin className="w-5 h-5 text-[#F5B04C]" />
+                </div>
+                <div>
+                  <h3 className="font-semibold text-sm text-white">Location</h3>
+                  <p className="text-sm text-zinc-400">Patna, Bihar, India</p>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Contact Form */}
+          <div className="p-7 sm:p-8 rounded-2xl border border-white/[0.07] bg-[#121217]/90">
+            <form onSubmit={handleSubmit} className="space-y-5">
+              <div className="grid grid-cols-1 gap-4">
+                <div>
+                  <input
+                    type="text"
+                    name="name"
+                    placeholder="Your Name"
+                    className={`w-full px-4 py-3 rounded-xl border bg-[#0b0b0f] text-white placeholder:text-zinc-500 ${
+                      errors.name ? "border-red-500" : "border-white/[0.08]"
+                    } focus:border-[#F5B04C] focus:outline-none transition-colors`}
+                    value={formData.name}
+                    onChange={handleInputChange}
+                  />
+                  {errors.name && (
+                    <p className="text-red-400 text-xs mt-1">{errors.name}</p>
+                  )}
+                </div>
+
+                <div>
+                  <input
+                    type="email"
+                    name="email"
+                    placeholder="Your Email"
+                    className={`w-full px-4 py-3 rounded-xl border bg-[#0b0b0f] text-white placeholder:text-zinc-500 ${
+                      errors.email ? "border-red-500" : "border-white/[0.08]"
+                    } focus:border-[#F5B04C] focus:outline-none transition-colors`}
+                    value={formData.email}
+                    onChange={handleInputChange}
+                  />
+                  {errors.email && (
+                    <p className="text-red-400 text-xs mt-1">{errors.email}</p>
+                  )}
+                </div>
+
+                <div>
+                  <input
+                    type="text"
+                    name="subject"
+                    placeholder="Subject"
+                    className={`w-full px-4 py-3 rounded-xl border bg-[#0b0b0f] text-white placeholder:text-zinc-500 ${
+                      errors.subject ? "border-red-500" : "border-white/[0.08]"
+                    } focus:border-[#F5B04C] focus:outline-none transition-colors`}
+                    value={formData.subject}
+                    onChange={handleInputChange}
+                  />
+                  {errors.subject && (
+                    <p className="text-red-400 text-xs mt-1">{errors.subject}</p>
+                  )}
+                </div>
+
+                <div>
+                  <textarea
+                    name="message"
+                    placeholder="Your Message"
+                    rows={4}
+                    className={`w-full px-4 py-3 rounded-xl border resize-none bg-[#0b0b0f] text-white placeholder:text-zinc-500 ${
+                      errors.message ? "border-red-500" : "border-white/[0.08]"
+                    } focus:border-[#F5B04C] focus:outline-none transition-colors`}
+                    value={formData.message}
+                    onChange={handleInputChange}
+                  />
+                  {errors.message && (
+                    <p className="text-red-400 text-xs mt-1">{errors.message}</p>
+                  )}
+                </div>
+              </div>
+
+              <button
+                type="submit"
+                className="w-full cursor-pointer bg-gradient-to-r from-[#F7BC63] to-[#EE9E30] hover:from-[#FAD089] hover:to-[#F5B04C] text-[#0A0A0C] py-3.5 px-6 rounded-xl font-semibold flex items-center justify-center space-x-2 shadow-[0_0_24px_rgba(245,176,76,0.28)] hover:shadow-[0_0_32px_rgba(245,176,76,0.45)] transition-all duration-300"
+              >
+                <span>Send Message</span>
+                <Send className="w-4 h-4" />
+              </button>
+            </form>
+
+            {/* Status Message */}
+            {status && (
+              <div
+                className={`mt-4 p-3 rounded-lg ${
+                  status.includes("success")
+                    ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
+                    : "bg-red-500/10 text-red-400 border border-red-500/20"
+                }`}
+              >
+                <p className="text-center text-sm">{status}</p>
+              </div>
+            )}
+          </div>
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 }

@@ -1,6 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { useTheme } from "@/provider/page";
 import { Marquee } from "@/components/magicui/marquee";
 import {
   Code2,
@@ -64,50 +63,29 @@ const SkillCard = ({
   title,
   skills,
   color,
-  isDark,
-}: SkillCardProps) => (
-  <Card
-    className={`group relative overflow-hidden ${
-      isDark ? "bg-gray-900/80 border-gray-700" : "bg-white/90 border-gray-200"
-    } hover:scale-[1.02] transition-all duration-300 hover:shadow-xl ${
-      isDark ? "hover:shadow-blue-500/20" : "hover:shadow-blue-500/10"
-    }`}
-  >
-    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[rgba(100,100,255,0.1)] to-transparent group-hover:via-[rgba(100,100,255,0.2)] animate-shimmer"></div>
+}: Omit<SkillCardProps, "isDark">) => (
+  <Card className="group relative overflow-hidden bg-[#121217]/90 border-white/[0.07] hover:border-[#F5B04C]/40 hover:scale-[1.015] transition-all duration-300 hover:shadow-[0_12px_36px_rgba(245,176,76,0.08)]">
+    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#F5B04C]/[0.04] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
     <CardContent className="p-6 relative z-10">
-      <div className="flex items-center gap-4 mb-6">
+      <div className="flex items-center gap-4 mb-5">
         <div
-          className={`p-3 rounded-xl ${
-            isDark ? "bg-gray-800/50" : "bg-gray-100"
-          } ${color} group-hover:scale-110 transition-transform duration-300`}
+          className={`p-3 rounded-xl bg-white/[0.04] border border-white/[0.06] ${color} group-hover:scale-110 transition-transform duration-300`}
         >
-          <Icon className="w-8 h-8" />
+          <Icon className="w-7 h-7" />
         </div>
-        <h3
-          className={`text-2xl font-bold bg-clip-text text-transparent bg-gradient-to-r ${
-            isDark ? "from-white to-gray-400" : "from-gray-900 to-gray-600"
-          }`}
-        >
-          {title}
-        </h3>
+        <h3 className="text-xl font-bold text-white">{title}</h3>
       </div>
       <div className="flex flex-wrap gap-2">
         {skills.map((skill, index) => (
           <Badge
             key={index}
             variant="outline"
-            className={`group/badge relative ${
-              isDark
-                ? "bg-gray-800/50 hover:bg-gray-700/80 text-gray-100 border-gray-600"
-                : "bg-gray-100 hover:bg-gray-200 text-gray-800 border-gray-300"
-            } flex items-center gap-2 py-2 px-3 transition-all duration-300 hover:scale-105 hover:shadow-lg ${
-              isDark ? "hover:shadow-blue-500/20" : "hover:shadow-blue-500/10"
-            }`}
+            className="group/badge relative bg-[#18181f] hover:bg-[#1f1f28] text-zinc-200 border-white/[0.08] hover:border-[#F5B04C]/40 flex items-center gap-2 py-1.5 px-3 transition-all duration-300"
           >
             <span className="transform group-hover/badge:scale-110 transition-transform duration-300">
               {skill.icon}
             </span>
-            <span className="font-medium">{skill.name}</span>
+            <span className="font-medium text-xs sm:text-sm">{skill.name}</span>
           </Badge>
         ))}
       </div>
@@ -116,9 +94,6 @@ const SkillCard = ({
 );
 
 const SkillsSection = () => {
-  const { theme } = useTheme();
-  const isDark = theme === "dark";
-
   const skillCategories: SkillCategory[] = [
     {
       icon: Code2,
@@ -257,205 +232,98 @@ const SkillsSection = () => {
   ];
 
   return (
-    <main
-      className={`lg:pt-0 flex flex-col items-center justify-center ${
-        isDark ? "bg-[#090F1C] text-white" : "bg-gray-50 text-gray-900"
-      } min-h-screen flex items-center justify-center`}
+    <section
+      id="skills"
+      className="relative py-20 lg:py-24 bg-[#08080a] text-white scroll-mt-16 overflow-hidden"
     >
-      <div className="text-center mb-8">
-        <h1
-          className={`text-4xl font-bold ${
-            isDark ? "text-white" : "text-gray-900"
-          } bg-clip-text text-transparent bg-gradient-to-r ${
-            isDark
-              ? "from-blue-400 via-purple-400 to-pink-400"
-              : "from-blue-600 via-purple-600 to-pink-600"
-          }`}
-        >
-          My Tech Stack
-        </h1>
-      </div>
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B04C]/25 to-transparent" />
 
-      <div className="text-center">
-        <div
-          className={`inline-flex items-center gap-2 px-4 py-1 rounded-full ${
-            isDark ? "bg-white/5" : "bg-black/5"
-          } backdrop-blur-sm border ${
-            isDark ? "border-white/10" : "border-black/10"
-          }`}
-        >
-          <span
-            className={`text-sm font-medium tracking-wider uppercase ${
-              isDark ? "text-blue-300" : "text-blue-600"
-            }`}
-          >
-            Technologies I work with
-          </span>
-          <span
-            className={`inline-block w-1.5 h-1.5 rounded-full ${
-              isDark ? "bg-blue-400" : "bg-blue-500"
-            } animate-pulse`}
-          ></span>
+      <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center mb-10">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#141419] border border-[#F5B04C]/30 mb-4">
+            <span className="text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C]">
+              Technologies I work with
+            </span>
+            <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#F5B04C] animate-pulse" />
+          </div>
+
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            My{" "}
+            <span className="italic bg-gradient-to-r from-[#FFD37D] via-[#F5B04C] to-[#DF8E22] bg-clip-text text-transparent pr-1">
+              Tech Stack
+            </span>
+          </h2>
         </div>
       </div>
 
-      <section className="relative w-full overflow-hidden py-8">
-        <div
-          className={`w-full ${
-            isDark ? "bg-white/5" : "bg-black/5"
-          } backdrop-blur-lg border-y ${
-            isDark ? "border-white/10" : "border-black/10"
-          } shadow-lg`}
-        >
+      <div className="relative w-full overflow-hidden py-4 mb-10">
+        <div className="w-full bg-white/[0.02] backdrop-blur-lg border-y border-white/[0.06]">
           <div className="relative">
-            <div
-              className={`absolute inset-0 ${
-                isDark
-                  ? "bg-gradient-to-r from-blue-500/10 via-purple-500/10 to-pink-500/10"
-                  : "bg-gradient-to-r from-blue-500/5 via-purple-500/5 to-pink-500/5"
-              } opacity-50 animate-pulse`}
-            ></div>
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-transparent via-transparent to-background opacity-20"></div>
             <Marquee
               pauseOnHover
-              className="[--duration:25s] py-6 hover:opacity-80 transition-opacity"
+              className="[--duration:25s] py-5"
               repeat={3}
             >
-              <div className="flex items-center gap-8 px-4">
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <FileCode className="w-8 h-8 text-[#61DAFB]" />
+              <div className="flex items-center gap-6 px-4">
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <FileCode className="w-7 h-7 text-[#61DAFB]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <RiNextjsLine className="w-8 h-8 text-white" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <RiNextjsLine className="w-7 h-7 text-white" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiTypescript className="w-8 h-8 text-[#3178C6]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiTypescript className="w-7 h-7 text-[#3178C6]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiTailwindcss className="w-8 h-8 text-[#38B2AC]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiTailwindcss className="w-7 h-7 text-[#38B2AC]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <Server className="w-8 h-8 text-[#339933]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <Server className="w-7 h-7 text-[#339933]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiPostgresql className="w-8 h-8 text-[#336791]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiPostgresql className="w-7 h-7 text-[#336791]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiMongodb className="w-8 h-8 text-[#47A248]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiMongodb className="w-7 h-7 text-[#47A248]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiGraphql className="w-8 h-8 text-[#E10098]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiGraphql className="w-7 h-7 text-[#E10098]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <Figma className="w-8 h-8 text-[#F24E1E]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <Figma className="w-7 h-7 text-[#F24E1E]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <Layout className="w-8 h-8 text-[#38B2AC]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <Layout className="w-7 h-7 text-[#38B2AC]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <CloudCog className="w-8 h-8 text-[#FF9900]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <CloudCog className="w-7 h-7 text-[#FF9900]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <FaDocker className="w-8 h-8 text-[#2496ED]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <FaDocker className="w-7 h-7 text-[#2496ED]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <TbBrandVscode className="w-8 h-8 text-[#007ACC]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <TbBrandVscode className="w-7 h-7 text-[#007ACC]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiRedux className="w-8 h-8 text-[#764ABC]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiRedux className="w-7 h-7 text-[#764ABC]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiFirebase className="w-8 h-8 text-[#FFCA28]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiFirebase className="w-7 h-7 text-[#FFCA28]" />
                 </div>
-                <div
-                  className={`p-4 rounded-lg ${
-                    isDark ? "bg-gray-800/50" : "bg-white/80"
-                  } backdrop-blur-sm transform hover:scale-110 transition-transform duration-300 shadow-lg hover:shadow-blue-500/20`}
-                >
-                  <SiVite className="w-8 h-8 text-[#646CFF]" />
+                <div className="p-3.5 rounded-xl bg-[#121217] border border-white/[0.07] hover:border-[#F5B04C]/40 transform hover:scale-110 transition-all duration-300">
+                  <SiVite className="w-7 h-7 text-[#646CFF]" />
                 </div>
               </div>
             </Marquee>
           </div>
         </div>
 
-        <div
-          className={`pointer-events-none absolute inset-y-0 left-0 w-1/3 ${
-            isDark
-              ? "bg-gradient-to-r from-[#090F1C] via-[#090F1C]/90 to-transparent"
-              : "bg-gradient-to-r from-gray-50 via-gray-50/90 to-transparent"
-          } z-10`}
-        ></div>
-        <div
-          className={`pointer-events-none absolute inset-y-0 right-0 w-1/3 ${
-            isDark
-              ? "bg-gradient-to-l from-[#090F1C] via-[#090F1C]/90 to-transparent"
-              : "bg-gradient-to-l from-gray-50 via-gray-50/90 to-transparent"
-          } z-10`}
-        ></div>
-      </section>
-      <section className="container mx-auto px-4 py-11">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/4 bg-gradient-to-r from-[#08080a] via-[#08080a]/90 to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/4 bg-gradient-to-l from-[#08080a] via-[#08080a]/90 to-transparent z-10" />
+      </div>
+
+      <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category, index) => (
             <SkillCard
               key={index}
@@ -463,12 +331,11 @@ const SkillsSection = () => {
               title={category.title}
               skills={category.skills}
               color={category.color}
-              isDark={isDark}
             />
           ))}
         </div>
-      </section>
-    </main>
+      </div>
+    </section>
   );
 };
 

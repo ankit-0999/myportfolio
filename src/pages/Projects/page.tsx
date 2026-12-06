@@ -6,7 +6,6 @@ import foodDeliveryImage from "@/assets/projects/foodDeliveryImage.png";
 import getMeAChaiImage from "@/assets/projects/fund.png";
 import snakeAIImage from "@/assets/projects/snake.png";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useTheme } from "@/provider/page";
 
 const MacOsButtons = () => (
   <div className="flex gap-2 mb-4">
@@ -17,8 +16,6 @@ const MacOsButtons = () => (
 );
 
 const ProjectShowcase = () => {
-  const { theme } = useTheme();
-  const isDarkMode = theme === "dark";
 
   const projects = [
     {
@@ -104,97 +101,104 @@ const ProjectShowcase = () => {
   ];
 
   return (
-    <div
-      className={`pt-40 min-h-screen p-8 ${
-        isDarkMode
-          ? "bg-gradient-to-b from-[#020617] via-[#0a0f1f] to-[#000D1A]/90 text-slate-100"
-          : "bg-gradient-to-b from-[#f0f4f8] via-[#e2e8f0] to-[#cbd5e1] text-gray-900"
-      }`}
+    <section
+      id="projects"
+      className="relative py-20 lg:py-24 bg-[#0b0b0f] text-slate-100 scroll-mt-16 overflow-hidden"
     >
-      <div className="max-w-7xl mx-auto space-y-12">
-        {projects.map((project, index) => (
-          <div
-            key={index}
-            className="flex flex-col md:flex-row items-center group rounded-lg p-[2px] bg-gradient-to-r from-cyan-500 via-purple-500 to-emerald-500 bg-[length:400%_400%] animate-gradient-xy hover:bg-[length:100%_100%] transition-all duration-700 shadow-lg"
-          >
-            {/* Image Section */}
-            <div className="md:w-1/2 overflow-hidden rounded-lg">
-              <img
-                src={project.image}
-                alt={project.title}
-                className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
-              />
-            </div>
+      <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-[#F5B04C]/25 to-transparent" />
 
-            {/* Text Section */}
-            <Card
-              className={`md:w-1/2 rounded-lg overflow-hidden shadow-md transition-transform duration-500 group-hover:scale-105 group-hover:shadow-2xl p-6 ${
-                isDarkMode
-                  ? "bg-gradient-to-br from-slate-800 to-gray-900"
-                  : "bg-gradient-to-br from-white to-gray-100"
-              }`}
-            >
-              <MacOsButtons />
-
-              <CardHeader>
-                <div className="flex justify-between items-start">
-                  <div>
-                    <div className="text-emerald-400 text-sm font-mono mb-2 tracking-wide uppercase">
-                      Featured Project
-                    </div>
-                    <CardTitle
-                      className={`text-3xl font-bold ${
-                        isDarkMode ? "text-slate-100" : "text-gray-900"
-                      }`}
-                    >
-                      {project.title}
-                    </CardTitle>
-                  </div>
-                  <div className="flex gap-4">
-                    <a
-                      href={project.links.github}
-                      className="text-slate-400 hover:text-emerald-400 transition-all duration-300 transform hover:scale-125"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <Github size={22} />
-                    </a>
-                    <a
-                      href={project.links.demo}
-                      className="text-slate-400 hover:text-emerald-400 transition-all duration-300 transform hover:scale-125"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                    >
-                      <ExternalLink size={22} />
-                    </a>
-                  </div>
-                </div>
-              </CardHeader>
-
-              <CardContent className="mt-4">
-                <p
-                  className={`mb-6 text-lg leading-relaxed ${
-                    isDarkMode ? "text-slate-300" : "text-gray-700"
-                  }`}
-                >
-                  {project.description}
-                </p>
-                <div className="flex flex-wrap gap-3">
-                  {project.tags.map((tag, tagIndex) => (
-                    <span
-                      key={tagIndex}
-                      className="px-3 py-1 text-sm font-medium rounded-full bg-gradient-to-r from-emerald-400 to-cyan-500 text-gray-900 shadow-lg hover:shadow-xl hover:scale-105 transform transition-all duration-300"
-                    >
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-              </CardContent>
-            </Card>
+      <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col items-center text-center mb-14">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#141419] border border-[#F5B04C]/30 text-[11px] font-semibold tracking-widest uppercase text-[#F5B04C] mb-4">
+            <span>Selected Work</span>
           </div>
-        ))}
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white">
+            Featured{" "}
+            <span className="italic bg-gradient-to-r from-[#FFD37D] via-[#F5B04C] to-[#DF8E22] bg-clip-text text-transparent pr-1">
+              Projects
+            </span>
+          </h2>
+        </div>
+
+        <div className="space-y-10">
+          {projects.map((project, index) => (
+            <div
+              key={index}
+              className="flex flex-col lg:flex-row items-stretch group rounded-2xl p-[1px] bg-gradient-to-r from-[#F5B04C]/35 via-white/10 to-[#F5B04C]/20 hover:from-[#F5B04C]/65 hover:to-[#F5B04C]/40 transition-all duration-500 shadow-[0_16px_45px_rgba(0,0,0,0.45)]"
+            >
+              <div className="flex flex-col lg:flex-row w-full rounded-[15px] bg-[#111116] overflow-hidden">
+                {/* Image Section */}
+                <div className="lg:w-1/2 overflow-hidden bg-[#08080a]">
+                  <img
+                    src={project.image}
+                    alt={project.title}
+                    className="w-full h-full min-h-[240px] max-h-[380px] object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                </div>
+
+                {/* Text Section */}
+                <Card className="lg:w-1/2 border-0 rounded-none bg-transparent shadow-none p-6 lg:p-8 flex flex-col justify-between">
+                  <div>
+                    <MacOsButtons />
+
+                    <CardHeader className="p-0">
+                      <div className="flex justify-between items-start gap-4">
+                        <div>
+                          <div className="text-[#F5B04C] text-xs font-mono mb-2 tracking-wider uppercase">
+                            {project.featured ? "Featured Project" : "AI / ML Project"}
+                          </div>
+                          <CardTitle className="text-2xl sm:text-3xl font-bold text-white">
+                            {project.title}
+                          </CardTitle>
+                        </div>
+                        <div className="flex gap-3">
+                          <a
+                            href={project.links.github}
+                            aria-label={`${project.title} GitHub`}
+                            className="p-2 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-[#F5B04C] hover:border-[#F5B04C]/50 transition-all duration-300"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            <Github size={19} />
+                          </a>
+                          {project.links.demo && (
+                            <a
+                              href={project.links.demo}
+                              aria-label={`${project.title} Live Demo`}
+                              className="p-2 rounded-full bg-white/[0.04] border border-white/[0.08] text-zinc-300 hover:text-[#F5B04C] hover:border-[#F5B04C]/50 transition-all duration-300"
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              <ExternalLink size={19} />
+                            </a>
+                          )}
+                        </div>
+                      </div>
+                    </CardHeader>
+
+                    <CardContent className="p-0 mt-4">
+                      <p className="mb-6 text-sm sm:text-base leading-relaxed text-zinc-300">
+                        {project.description}
+                      </p>
+                      <div className="flex flex-wrap gap-2">
+                        {project.tags.map((tag, tagIndex) => (
+                          <span
+                            key={tagIndex}
+                            className="px-3 py-1 text-xs font-medium rounded-full bg-[#F5B04C]/10 border border-[#F5B04C]/30 text-[#FFD37D]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </CardContent>
+                  </div>
+                </Card>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </section>
   );
 };
 
