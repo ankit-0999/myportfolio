@@ -3,7 +3,7 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import ThemeProvider from "./provider/page";
 import "./index.css";
-import App from "./App.jsx";
+import App from "./App";
 
 // Add a null check before creating root
 const rootElement = document.getElementById("root");

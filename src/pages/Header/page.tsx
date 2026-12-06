@@ -1,30 +1,25 @@
 import { useState, useEffect } from "react";
 import { useLocation, Link } from "react-router";
-import {
-  Home,
-  Laptop,
-  Briefcase,
-  GraduationCap,
-  Code,
-  Mail,
-  Menu,
-  Sun,
-  Moon,
-} from "lucide-react";
-import { useTheme } from "../../provider/page";
+import { Menu, X } from "lucide-react";
+
+const navLinks = [
+  { id: "home", text: "Home", to: "/" },
+  { id: "about", text: "About", to: "/#about" },
+  { id: "skills", text: "Skills", to: "/skills" },
+  { id: "projects", text: "Projects", to: "/projects" },
+  { id: "experience", text: "Experience", to: "/experience" },
+  { id: "contact", text: "Contact", to: "/contact" },
+];
 
 export default function Header() {
   const location = useLocation();
-  const [activeLink, setActiveLink] = useState(() => {
-    const path = location.pathname.substring(1) || "home";
-    return path;
-  });
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const { theme, toggleTheme } = useTheme();
+
+  const isHome = location.pathname === "/";
 
   useEffect(() => {
     const handleResize = () => {
-      if (window.innerWidth > 768) {
+      if (window.innerWidth >= 768) {
         setIsMenuOpen(false);
       }
     };
@@ -32,158 +27,127 @@ export default function Header() {
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const navLinks = [
-    { id: "home", icon: Home, text: "Home", path: "/" },
-    { id: "skills", icon: Code, text: "Skills", path: "/skills" },
-    {
-      id: "experience",
-      icon: Briefcase,
-      text: "Experience",
-      path: "/experience",
-    },
-    {
-      id: "education",
-      icon: GraduationCap,
-      text: "Education",
-      path: "/education",
-    },
-    { id: "projects", icon: Laptop, text: "Projects", path: "/projects" },
-    { id: "contact", icon: Mail, text: "Contact", path: "/contact" },
-  ];
+  const isLinkActive = (id: string, to: string) => {
+    if (id === "about") {
+      return location.pathname === "/" && location.hash === "#about";
+    }
+    if (id === "home") {
+      return location.pathname === "/" && location.hash !== "#about";
+    }
+    return location.pathname === to;
+  };
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 ${
-        theme === "dark" ? "bg-[#090F1C]/95" : "bg-white/95"
-      } backdrop-blur-md md:bg-transparent md:backdrop-blur-none`}
+      className={`${
+        isHome
+          ? "absolute top-0 left-0 right-0 z-30 bg-transparent"
+          : "fixed top-0 left-0 right-0 z-50 bg-[#08080a]/90 backdrop-blur-md border-b border-white/[0.06]"
+      }`}
     >
-      <div className="md:fixed md:top-4 md:left-1/2 md:transform md:-translate-x-1/2 w-full md:w-auto">
-        <div className="p-[2px] md:rounded-full bg-gradient-to-r from-emerald-400 via-cyan-500 to-indigo-500 animate-gradient-x">
-          <nav
-            className={`${
-              theme === "dark" ? "bg-[#090F1C]/90" : "bg-white/90"
-            } backdrop-blur-md md:rounded-full px-4 md:px-6 py-2.5`}
-          >
-            {/* Mobile Menu Button */}
-            <div className="flex justify-between items-center md:hidden px-2">
-              <Link
-                to="/"
-                className={`${
-                  theme === "dark" ? "text-white" : "text-gray-900"
-                } font-bold`}
-              >
-                Portfolio
-              </Link>
-              <div className="flex items-center gap-2">
-                <button
-                  onClick={toggleTheme}
-                  className={`${
-                    theme === "dark" ? "text-white" : "text-gray-900"
-                  } p-2`}
-                >
-                  {theme === "dark" ? (
-                    <Sun
-                      size={26}
-                      className="hover:text-yellow-400 transition-colors"
-                    />
-                  ) : (
-                    <Moon
-                      size={26}
-                      className="hover:text-blue-400 transition-colors"
-                    />
-                  )}
-                </button>
-                <button
-                  onClick={() => setIsMenuOpen(!isMenuOpen)}
-                  className={`${
-                    theme === "dark" ? "text-white" : "text-gray-900"
-                  } p-2`}
-                >
-                  <Menu
-                    size={26}
-                    className="hover:scale-110 transition-transform"
-                  />
-                </button>
-              </div>
-            </div>
+      <div className="w-full max-w-[1460px] mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-4 flex items-center justify-between">
+        {/* Logo */}
+        <Link to="/" className="group flex items-center gap-3 select-none">
+          <div className="relative flex items-center justify-center">
+            {/* Stylized AK Monogram */}
+            <svg
+              className="w-9 h-8 transition-transform duration-300 group-hover:scale-105"
+              viewBox="0 0 46 32"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              {/* Geometric A */}
+              <polygon points="2,29 12,3 17,3 23,29 18,29 14.5,11 7.5,29" fill="white" />
+              <polygon points="9,20 18.5,20 17.5,24 7.5,24" fill="#F5B04C" />
+              {/* Geometric K */}
+              <polygon points="24,3 29,3 29,29 24,29" fill="white" />
+              <polygon points="29,15 39,3 44.5,3 33.5,16" fill="white" />
+              <polygon points="29.5,16 33.5,13.5 45,29 39,29" fill="#F5B04C" />
+            </svg>
+          </div>
+          <span className="text-white font-semibold text-lg tracking-tight">
+            Ankit Kumar
+          </span>
+        </Link>
 
-            {/* Navigation Links */}
-            <div className={`${isMenuOpen ? "block" : "hidden"} md:block`}>
-              <div className="flex flex-col md:flex-row md:items-center gap-2 md:gap-1 lg:gap-2 py-4 md:py-0">
-                {navLinks.map(({ id, icon: Icon, text, path }) => (
-                  <Link
-                    key={id}
-                    to={path}
-                    onClick={() => {
-                      setActiveLink(id);
-                      setIsMenuOpen(false);
-                    }}
-                    className={`px-3 py-2 md:py-1.5 rounded-lg md:rounded-full text-sm font-medium
-                      transition-all duration-300 flex items-center gap-2
-                      hover:bg-${theme === "dark" ? "white" : "gray-900"}/10 
-                      ${
-                        activeLink === id
-                          ? `bg-${theme === "dark" ? "white" : "gray-900"}/15 ${
-                              theme === "dark" ? "text-white" : "text-gray-900"
-                            }`
-                          : `${
-                              theme === "dark"
-                                ? "text-gray-300 hover:text-white"
-                                : "text-gray-600 hover:text-gray-900"
-                            }`
-                      }
-                    `}
-                  >
-                    <Icon
-                      size={20}
-                      className={`${
-                        activeLink === id ? "scale-110" : ""
-                      } hover:scale-110 transition-transform`}
-                    />
-                    <span className="inline">{text}</span>
-                  </Link>
-                ))}
-                <button
-                  onClick={toggleTheme}
-                  className={`hidden md:flex px-3 py-2 md:py-1.5 rounded-lg md:rounded-full text-sm font-medium
-                    transition-all duration-300 items-center gap-2 ${
-                      theme === "dark"
-                        ? "text-gray-300 hover:text-white"
-                        : "text-gray-600 hover:text-gray-900"
-                    } hover:bg-${theme === "dark" ? "white" : "gray-900"}/10`}
-                >
-                  {theme === "dark" ? (
-                    <Sun
-                      size={22}
-                      className="hover:text-yellow-400 transition-colors"
-                    />
-                  ) : (
-                    <Moon
-                      size={22}
-                      className="hover:text-blue-400 transition-colors"
-                    />
-                  )}
-                </button>
-              </div>
-            </div>
-          </nav>
+        {/* Nav Links */}
+        <nav className="hidden md:flex items-center gap-8 lg:gap-10 text-sm">
+          {navLinks.map(({ id, text, to }) => {
+            const active = isLinkActive(id, to);
+            return (
+              <Link
+                key={id}
+                to={to}
+                className={`relative py-1 flex flex-col items-center transition-colors duration-200 ${
+                  active ? "text-white font-medium" : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                <span>{text}</span>
+                {active && (
+                  <span className="absolute -bottom-1.5 w-7 h-[2.5px] bg-[#F5B04C] rounded-full shadow-[0_0_10px_#F5B04C]" />
+                )}
+              </Link>
+            );
+          })}
+        </nav>
+
+        {/* Right CTA Button & Mobile Menu Toggle */}
+        <div className="flex items-center gap-3">
+          <Link
+            to="/contact"
+            className="group relative inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-[#F5B04C]/70 hover:border-[#F5B04C] bg-[#F5B04C]/[0.04] hover:bg-[#F5B04C]/15 text-white text-xs sm:text-sm font-medium transition-all duration-300 hover:shadow-[0_0_20px_rgba(245,176,76,0.28)]"
+          >
+            <span>Let&apos;s Talk</span>
+            <svg
+              className="w-3.5 h-3.5 text-[#F5B04C] transition-transform duration-200 group-hover:translate-x-0.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.2"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"
+              />
+            </svg>
+          </Link>
+
+          <button
+            type="button"
+            aria-label="Toggle navigation menu"
+            onClick={() => setIsMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 rounded-lg text-zinc-300 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+          >
+            {isMenuOpen ? <X size={22} /> : <Menu size={22} />}
+          </button>
         </div>
       </div>
 
-      <style>{`
-        @keyframes gradient-x {
-          0%, 100% {
-            background-position: 0% 50%;
-          }
-          50% {
-            background-position: 100% 50%;
-          }
-        }
-        .animate-gradient-x {
-          animation: gradient-x 3s linear infinite;
-          background-size: 200% 200%;
-        }
-      `}</style>
+      {/* Mobile Menu */}
+      {isMenuOpen && (
+        <div className="md:hidden bg-[#08080a]/95 backdrop-blur-md border-b border-white/10 px-6 pb-5 pt-2">
+          <nav className="flex flex-col gap-3 text-sm">
+            {navLinks.map(({ id, text, to }) => {
+              const active = isLinkActive(id, to);
+              return (
+                <Link
+                  key={id}
+                  to={to}
+                  onClick={() => setIsMenuOpen(false)}
+                  className={`py-2 px-3 rounded-lg transition-colors ${
+                    active
+                      ? "text-[#F5B04C] bg-white/5 font-medium"
+                      : "text-zinc-300 hover:text-white hover:bg-white/5"
+                  }`}
+                >
+                  {text}
+                </Link>
+              );
+            })}
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
